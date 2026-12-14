@@ -24,6 +24,9 @@ public class BigDave : MonoBehaviour
     [SerializeField] GameObject thrownPintPrefab;
     [SerializeField] GameObject pintDrip;
 
+    [SerializeField] AudioSource src;
+    [SerializeField] AudioClip onThrow, panic;
+
     float startReadyingTime = -5f;
     float throwTimer;
 
@@ -96,6 +99,8 @@ public class BigDave : MonoBehaviour
                     var pint = Instantiate(thrownPintPrefab, pintSpawnpoint.position, Quaternion.identity);
 
                     pint.transform.LookAt(player.position);
+
+                    src.PlayOneShot(onThrow);
                 }
 
                 if (GetIndex() == 0 && hasThrownPint)
@@ -110,6 +115,8 @@ public class BigDave : MonoBehaviour
 
             case State.Thrown:
                 state = distance < fleeRange ? State.Fleeing : State.Approaching;
+
+                if (state is State.Fleeing) src.PlayOneShot(panic);
 
                 break;
 
